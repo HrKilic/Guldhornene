@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guldhornene — Adam Oehlenschläger</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf8f3;
+    color: #1a1a18;
+    min-height: 100vh;
+    padding: 3rem 1rem 6rem;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  header {
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #d6d3c8;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #1a1a18;
+    margin-bottom: 0.25rem;
+  }
+
+  header p.meta {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 1.2rem;
+  }
+
+  .legend {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: #666;
+    align-items: center;
+  }
+
+  .legend-title {
+    color: #999;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-right: 4px;
+  }
+
+  .hint {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hint::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #5DCAA5;
+    flex-shrink: 0;
+  }
+
+  .tag {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 2px 9px;
+    border-radius: 99px;
+    display: inline-block;
+  }
+
+  .tag-handling { background: #E1F5EE; color: #0F6E56; }
+  .tag-tolkning { background: #EEEDFE; color: #534AB7; }
+  .tag-sprog    { background: #FAEEDA; color: #854F0B; }
+
+  .section {
+    margin-bottom: 1.8rem;
+    border-left: 3px solid transparent;
+    padding-left: 1.1rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .section:hover { border-left-color: #d6d3c8; }
+  .section.active { border-left-color: #5DCAA5; }
+
+  .section-label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #aaa;
+    margin-bottom: 6px;
+  }
+
+  .verse {
+    font-size: 1rem;
+    line-height: 2;
+    color: #1a1a18;
+    white-space: pre-line;
+  }
+
+  .verse em { font-style: italic; }
+
+  .annotation {
+    display: none;
+    margin-top: 14px;
+    background: #f2efe8;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .section.active .annotation { display: block; }
+
+  .ann-block { margin-bottom: 10px; }
+  .ann-block:last-child { margin-bottom: 0; }
+
+  .ann-tag-row { margin-bottom: 6px; }
+
+  .ann-text {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: #2a2a28;
+  }
+
+  .ann-quote {
+    font-family: Georgia, serif;
+    font-size: 0.83rem;
+    color: #666;
+    border-left: 2px solid #9FE1CB;
+    padding-left: 10px;
+    margin-top: 8px;
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #d6d3c8;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    color: #bbb;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Guldhornene</h1>
+    <p class="meta">Adam Oehlenschläger &mdash; Digte, 1803</p>
+    <div class="legend">
+      <span class="legend-title">Forklaring:</span>
+      <span><span class="tag tag-handling">Handling</span> hvad sker der</span>
+      <span><span class="tag tag-tolkning">Tolkning</span> hvad betyder det</span>
+      <span><span class="tag tag-sprog">Sprog</span> sproglige virkemidler</span>
+    </div>
+    <p class="hint">Klik på en strofe for at se analyse og forklaring</p>
+  </header>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 1 &mdash; Menneskenes søgen</div>
+    <div class="verse">De higer og söger
+i gamle Böger,
+i oplukte Höie
+med speidende Öie,
+paa Sværd og Skiolde
+i muldne Volde,
+paa Runestene
+blandt smuldnede Bene.</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">Menneskene (datidens lærde og arkæologer) graver og leder overalt efter spor fra fortiden — i bøger, gravhøje, gamle skjolde og runesten.</p>
+        <p class="ann-quote">"i oplukte Höie med speidende Öie" — de åbner gravhøje og kigger efter gamle minder.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 2 &mdash; Fortiden er skjult i mørke</div>
+    <div class="verse">Oltids Bedrifter
+anede trylle;
+men i Mulm de sig hylle,
+de gamle Skrifter.
+
+Blikket stirrer,
+sig Tanken forvirrer.
+I Taage de famle.</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">Menneskene aner, at fortiden indeholder noget storslået og magisk — men de kan ikke nå frem til det. Det er som om fortiden gemmer sig i tåge og mørke. De famler i blinde.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-sprog">Sprog</span></div>
+        <p class="ann-text">"Mulm" betyder mørke. "Famle" betyder at strække hænderne frem i mørket — en stærk metafor for uvidenhed og hjælpeløshed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 3 &mdash; Menneskenes bøn til fortiden</div>
+    <div class="verse">„I gamle gamle
+hensvundne Dage!
+da det straalte i Norden,
+da Himlen var paa Jorden,
+<em>giv et Glimt tilbage!</em>"</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">Menneskene råber op og beder om, at fortiden må vise sig igen. De mener, at der engang var en guldalder i Norden, da guderne og menneskene var tæt forbundne.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">"Da Himlen var paa Jorden" er et romantisk grundmotiv: i oldtiden var det guddommelige til stede i hverdagen. Nu er det forsvundet — og mennesket længes efter det tilbage.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 4 &mdash; Guderne svarer fra det hinsides</div>
+    <div class="verse">Skyen suser,
+Natten bruser,
+Gravhöien sukker,
+Rosen sig lukker.
+
+De övre Regioner
+toner!
+De sig möde, de sig möde,
+de forklarede Höie,
+kampfarvede, röde,
+med Stierneglands i Öie.</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">Naturen reagerer på menneskenes bøn. Fra "de øvre regioner" — himlen og gudeverdenen — lyder der toner. De gamle helte og guder samles. De er "kampfarvede, røde" — mærket af oldtidens krige.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">Naturen fungerer som bro mellem guderne og menneskene. Stormene, gravhøjen og rosen er ikke bare natur — de er tegn på, at det overnaturlige er på vej.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 5 &mdash; Gudernes profeti: en ung pige skal finde skatten</div>
+    <div class="verse">„I som raver i blinde,
+skal finde
+et ældgammelt Minde,
+der skal komme og svinde!
+Dets gyldne Sider
+skal Præget bære
+af de ældste Tider.
+Af det kan I lære.
+Med andagtsfuld Ære
+I vor Gave belönne.
+Det skiönneste Skiönne,
+en <em>Möe</em>
+skal Helligdommen finde!"
+
+Saa synge de og svinde.
+Lufttonerne döe!</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">Guderne synger en profeti: en "møe" (ung pige, jomfru) skal finde et gammelt helligt minde — guldhornet. Men de advarer: det vil "komme og svinde" — det er kun et lån til menneskene. Derefter tier stemmerne.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">At det er en ung pige, der skal finde hornet, er ikke tilfældigt: hun er ren og uskyldig, tæt på naturen — og ikke plaget af den lærde mands grådighed og ærgerrighed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 6 &mdash; En ny morgen bryder frem (nordisk mytologi)</div>
+    <div class="verse">Hrymfaxe den sorte
+puster og dukker
+og i Havet sig begraver.
+Morgenens Porte
+Delling oplukker,
+og Skinfaxe traver
+i straalende Lue
+paa Himlens Bue.</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-sprog">Sprog</span></div>
+        <p class="ann-text">Her bruges nordisk mytologi som tidsbeskrivelse. <strong>Hrymfaxe</strong> er nattens hest (bærer mørket), <strong>Skinfaxe</strong> er dagens hest (bærer lyset), og <strong>Delling</strong> er morgenens gud. Natten er slut — en ny dag begynder.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">Oehlenschläger bruger bevidst de nordiske guder i stedet for blot at sige "det blev morgen". Digtet lever i den nordiske myteverden — det er en del af romantikkens genoplivning af den nordiske arv.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 7 &mdash; Pigen danser ud i naturen</div>
+    <div class="verse">Og Fuglene synge.
+Dugperler bade
+Blomsterblade,
+som Vindene gynge.
+
+Og med svævende Fied
+en Möe hendandser
+til Marken afsted.
+Violer hende krandser.
+Hendes Rosenkind brænder,
+hun har Lilliehænder.
+
+Let som en Hind
+med muntert Sind,
+hun svæver og smiler;
+og som hun iler
+og paa Elskov grubler —
+hun snubler!</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">En ung pige danser ud på marken om morgenen. Hun er smuk, frisk og uskyldig — hun tænker på kærlighed, snubler og falder.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">Pigen er det romantiske ideal: ren, naturlig og i harmoni med verden. "Rosenkind" og "Lilliehænder" er klassiske skønhedsbeskrivelser. At hun snubler er gudernes styring — ingen tilfældighed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 8 &mdash; Det første guldhorn findes!</div>
+    <div class="verse">og stirrer og skuer
+gyldne Luer,
+og rödmer og bæver
+og zittrende hæver
+med undrende Aand,
+af sorten Muld,
+med sneehvide Haand,
+det röde Guld.
+
+En sagte Torden
+dundrer!
+Hele Norden
+undrer!</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">Pigen ser noget glimte i jorden og løfter med rystende hænder det første guldhorn op af den sorte jord. En torden lyder — hele Norden mærker det.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">Kontrasten er bevidst og stærk: "sneehvide Haand" (uskyld) mod "sorten Muld" (glemslen) og "röde Guld" (det hellige). Uskylden henter det guddommelige frem af mørket.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 9 &mdash; Menneskene graver efter mere, men finder intet</div>
+    <div class="verse">Og hen de stimle
+i store Vrimle,
+og grave og söge
+Skatten at foröge.
+
+Men intet Guld!
+Deres Haab har bedraget.
+De see kun det Muld,
+hvoraf de er taget.
+
+Et Sekel svinder!!</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">Menneskemasser stimler til og graver grådigt efter mere guld — men finder ingenting. Et helt århundrede går.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">Grådighed belønnes ikke. "De see kun det Muld, hvoraf de er taget" er en bibelsk reference (1. Mosebog): mennesket er skabt af jord og vender tilbage til jord. En ydmygelse — menneskene er ikke guder.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 10 &mdash; Guderne vælger det andet horn ud til de rette sjæle</div>
+    <div class="verse">Over Klippetinder
+det atter bruser.
+Stormenes Sluser
+bryde med Vælde.
+[…]
+„For de sieldne Faae
+som vor Gave forstaae,
+som ei Jordlænker binde,
+men hvis Siele sig hæve
+til det Eviges Tinde,
+som ane det Höie
+i Naturens Öie,
+[…]
+for <em>dem</em> lyder atter vort Bliv!
+
+Naturens Sön,
+ukiendt i Lön,
+[…] kraftig og stor,
+dyrkende sin Jord,
+ham vil vi hædre,
+han skal <em>atter</em> finde!"</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">Guderne samles igen og bestemmer, at det andet horn skal gives til en "naturens søn" — en enkel bonde, der dyrker sin jord, ligesom pigen var enkel og uskyldig.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">Gavens modtager er ikke de lærde eller grådige. Den gives til dem, der kan "ane det Høje i Naturens Øje" — romantikkens kernetanke: det guddommelige ses i naturen, ikke i bøger. Den simple bonde er tættere på sandheden end professoren.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 11 &mdash; Bonden finder det andet horn</div>
+    <div class="verse">Ved lune Skov
+Öxnene trække
+den tunge Plov,
+over sorten Dække.
+
+Da standser Ploven,
+og en Gysen farer
+igiennem Skoven.
+Fugleskarer
+pludselig tier.
+Hellig Taushed
+alt indvier.
+
+Da klinger i Muld
+det gamle Guld.</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">En bonde pløjer sin mark. Ploven standser pludseligt. Hele skoven tier — en hellig stilhed falder over stedet. Og så lyder guldhornet under mulden.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">"Hellig Taushed alt indvier" — stilheden er som en gudstjeneste. Scenen minder om den første fund: naturen reagerer, og den uskyldige finder det hellige.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Strofe 12 &mdash; Menneskene forstår ikke hornenes dybde</div>
+    <div class="verse">Tvende Glimt fra Oldtidsdage
+funkler i de nye Tider.
+Selsomt vendte de tilbage,
+gaadefyldt paa röde Sider.
+[…]
+Hædrer dem, thi Skiebnen skalter!
+snart maaskee de er forsvunden.
+[…]
+Men I see kun deres Lue,
+ikke det ærværdigt Höie!
+Sætte dem som Pragt tilskue
+for et mat nysgierrigt Öie.</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">De to guldhorn vises frem for offentligheden. Men digtet advarer: menneskene ser kun den ydre glans — ikke hornenes åndelige betydning. De behandler dem som museumsgenstande, ikke helligdomme.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">Her rettes en direkte kritik mod samtiden: man kan ikke forstå det hellige ved blot at kigge på det med "et mat nysgierrigt Øje". Man skal føle det med sin sjæl. Det er en kritik af rationalismens tidsalder.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" onclick="toggle(this)">
+    <div class="section-label">Slutning &mdash; Hornene tages tilbage for evigt</div>
+    <div class="verse">Himlen sortner, Storme brage!
+Visse Time du er kommen.
+Hvad de gav de tog tilbage.
+Evig bortsvandt Helligdommen.</div>
+    <div class="annotation">
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-handling">Handling</span></div>
+        <p class="ann-text">Guderne tager guldhornene tilbage — for evigt. De forsvinder. (I virkeligheden blev de historiske guldhorn stjålet i 1802, kort før digtet blev skrevet.)</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-tolkning">Tolkning</span></div>
+        <p class="ann-text">Digtet er Oehlenschlägers rasende reaktion på tyveriet. Budskabet: menneskene var ikke værdige til gaven. De forstod ikke dens åndelige dybde — og nu er den borte for evigt. Det er en dom over en hel tidsalder.</p>
+      </div>
+      <div class="ann-block">
+        <div class="ann-tag-row"><span class="tag tag-sprog">Sprog</span></div>
+        <p class="ann-text">"Himlen sortner, Storme brage" — stormen er gudsdom og vrede. "Evig bortsvandt Helligdommen" er digtets mørkeste linje: ingen trøst, intet håb om genkomst.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Teksten følger Adam Oehlenschläger: <em>Digte</em>, Fr. Brummers Forlag, Kbh., 1803
+  </footer>
+
+</div>
+
+<script>
+  function toggle(el) {
+    var isActive = el.classList.contains('active');
+    document.querySelectorAll('.section').forEach(function(s) {
+      s.classList.remove('active');
+    });
+    if (!isActive) el.classList.add('active');
+  }
+
+  document.querySelectorAll('.section').forEach(function(section) {
+    section.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      toggle(this);
+    });
+  });
+</script>
+</body>
+</html>
